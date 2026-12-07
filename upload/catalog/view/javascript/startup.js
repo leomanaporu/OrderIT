@@ -42,20 +42,20 @@ if (!local.has('language')) local.set('language', setting.get('config_language')
 if (!local.has('currency')) local.set('currency', setting.get('config_currency'));
 
 // Storage Path
-storage.setDirectory('shop/' + base.host + '/data/');
+storage.setDirectory('shop/' + base.hostname + '/data/');
 
 // Language Path
 language.setDirectory('catalog/view/language/' + local.get('language') + '/');
-//language.addPath('shop/', 'shop/' + base.host + '/language/' + local.get('language') + '/');
+//language.addPath('shop/', 'shop/' + base.hostname + '/language/' + local.get('language') + '/');
 
 // Template Path
 template.addPath('catalog/view/template/');
-//template.addPath('shop/', 'shop/' + base.host + '/template/');
+//template.addPath('shop/', 'shop/' + base.hostname + '/template/');
 
 // Stylesheets
 Stylesheet.setDirectory('catalog/view/');
 Stylesheet.addPath('catalog/', 'catalog/view/stylesheet/');
-Stylesheet.addPath('shop/', 'shop/' + base.host + '/stylesheet/');
+Stylesheet.addPath('shop/', 'shop/' + base.hostname + '/stylesheet/');
 Stylesheet.addPath('fontawesome/css/', base + 'assets/fontawesome/css/'); // namespace → alternate directory
 
 // ─── Libraries + template filters ──────────────────────────────────────────
