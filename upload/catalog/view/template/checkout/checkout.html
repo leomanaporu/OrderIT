@@ -1,0 +1,26 @@
+<h1>{{ heading_title }}</h1>
+
+{% if !logged || config_checkout_payment_address || shipping %}
+
+{% if !logged %}
+<checkout-register></checkout-register>
+{% endif %}
+
+{% if logged && config_checkout_payment_address %}
+<checkout-payment-address id="checkout-payment-address"></checkout-payment-address>
+{% endif %}
+
+{% if logged && shipping %}
+<checkout-shipping-address id="checkout-shipping-address"></checkout-shipping-address>
+{% endif %}
+
+{% endif %}
+
+
+{% if shipping %}
+<checkout-shipping-method id="checkout-shipping-method"></checkout-shipping-method>
+{% endif %}
+
+<checkout-payment-method id="checkout-payment-method"></checkout-payment-method>
+
+<checkout-confirm id="checkout-confirm"></checkout-confirm>

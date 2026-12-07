@@ -1,0 +1,55 @@
+import { WebComponent } from '../index.js';
+import { loader, customer, ajax, local } from '../index.js';
+
+const language = await loader.language('account/forgotten_reset');
+
+export default class ForgottenReset extends WebComponent {
+	static formAssociated = true;
+	#token = '';
+	
+    async render() {
+        if (customer.isLogged()) return;
+
+        return loader.template('account/forgotten_reset', [ language ]);
+    }
+
+    async handleConnect() {
+        let json = await ajax.get('action.php?route=account/reset.token&language=' + local.get('language'));
+
+        if (json.token) {
+            this.#token = json.token; 
+		}
+	}
+	
+	async handleSubmit(e) {
+        e.preventDefault();
+
+		//if (customer.isLogged()) return;
+		
+		await ajax.post('action.php?route=account/forgotten.reset&language=' + local.get('language') + '&reset_token=' + this.#token, {
+			data: this.form.getData(),
+            handleSend: () => {
+                this.form.submitting = true;
+            },
+            handleComplete: () => {
+                this.form.submitting = false;
+            },
+            handleSuccess: (json) => {
+                // Display error messages
+                if (json.error) {
+                    this.form.setError(json.error);
+                }
+
+                // Display success message
+                if (json.success) {
+                    this.form.setSuccess(json.success);
+                }
+            },
+            handleError: (e) => {
+                console.log('onError', e);
+            }
+        });
+	}
+}
+
+customElements.define('forgotten-reset', ForgottenReset);

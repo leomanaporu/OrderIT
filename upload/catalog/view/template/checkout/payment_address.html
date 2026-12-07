@@ -1,0 +1,69 @@
+<fieldset>
+  <legend>{{ heading_title }}</legend>
+
+  <div {% if !addresses %}hidden{% endif %}>
+    <div class="form-check">
+      <input type="radio" name="existing" value="1" id="input-payment-existing" class="form-check-input" {% if addresses %} checked{% endif %} />
+      <label for="input-payment-existing" class="form-check-label">{{ text_address_existing }}</label>
+    </div>
+    <div class="form-check">
+      <input type="radio" name="existing" value="0" id="input-payment-new" class="form-check-input" {% if not addresses %} checked{% endif %}>
+      <label for="input-payment-new" class="form-check-label">{{ text_address_new }}</label>
+    </div>
+  </div>
+
+  <div {% if !addresses %}hidden{% endif %}>
+    <select name="address_id" id="input-payment-address" class="form-select" @change="handleChange">
+      <option value="">{{ text_select }}</option>
+      {% for address in addresses %}
+      <option value="{{ address.address_id }}" {% if address.address_id == address_id %} selected{% endif %}>{{ address.firstname }} {{ address.lastname }},{% if address.company %} {{ address.company }},{% endif %} {{ address.address_1 }}, {{ address.city }}, {{ address.zone }}, {{ address.country }}</option>
+      {% endfor %}
+    </select>
+    <div id="error-payment-address" class="invalid-feedback"></div>
+  </div>
+  <br />
+
+  <div id="payment-new" {% if not addresses %}hidden{% endif %}>
+    <form-submit @ref="form" @custom-submit="handleSubmit">
+      <template>
+        <div class="row row-cols-1 row-cols-md-2">
+          <div class="mb-3">
+            <input-text label="{{ entry_firstname }}" name="firstname" value="" required></input-text>
+          </div>
+          <div class="mb-3">
+            <input-text label="{{ entry_lastname }}" name="lastname" value="" required></input-text>
+          </div>
+          <div class="mb-3">
+            <input-text label="{{ entry_company }}" name="company" value=""></input-text>
+          </div>
+          <div class="mb-3">
+            <input-text label="{{ entry_address_1 }}" name="address_1" value="" required></input-text>
+          </div>
+          <div class="mb-3">
+            <input-text label="{{ entry_address_2 }}" name="address_2" value=""></input-text>
+          </div>
+          <div class="mb-3">
+            <input-text label="{{ entry_city }}" name="city" value="" required></input-text>
+          </div>
+          <div class="mb-3">
+            <input-text @ref="postcode" label="{{ entry_postcode }}" name="postcode" value="" required></input-text>
+          </div>
+          <div class="mb-3">
+            <input-country @ref="country" label="{{ entry_country }}" name="country_id" value="{{ country_id }}" id="input-country" postcode="1" target="input-payment-postcode" required>
+              <option value="0">{{ text_select }}</option>
+            </input-country>
+          </div>
+          <div class="mb-3">
+            <input-zone label="{{ entry_zone }}" name="zone_id" value="{{ zone_id }}" required>
+              <option value="0">{{ text_select }}</option>
+            </input-zone>
+          </div>
+        </div>
+        <div class="text-end mb-3">
+          <button-submit @ref="submitter" @custom-click="submit" class="btn btn-primary">{{ button_continue }}</button-submit>
+        </div>
+      </template>
+    </form-submit>
+  </div>
+
+</fieldset>
