@@ -1,0 +1,56 @@
+import { WebComponent } from '../index.js';
+import { loader, ajax, customer, local } from '../index.js';
+
+// Language
+const language = await loader.language('account/forgotten');
+
+export default class AccountForgotten extends WebComponent {
+	#token = '';
+
+    render() {
+        if (customer.isLogged()) return;
+
+        return loader.template('account/forgotten', [ language ]);
+    }
+
+    async handleConnect() {
+        let json = await ajax.get('action.php?route=account/forgotten.token&language=' + local.get('language'));
+
+        if (json.token) {
+            this.#token = json.token;
+		}
+    }
+
+    async handleSubmit(e) {
+        e.preventDefault();
+
+        if (customer.isLogged()) return;
+
+		await ajax.post('action.php?route=account/forgotten&language=' + local.get('language') + '&token=' + this.#token, {
+			data: this.form.getData(),
+            handleSend: () => {
+                this.form.submitting = true;
+            },
+            handleComplete: () => {
+                this.form.submitting = false;
+            },
+			handleSuccess: (json) => {
+				console.log('onSuccess', json);
+				
+                if (json.error) {
+                    this.form.setError(json.error);
+                }
+
+                // Display success message
+                if (json.success) {
+                    this.form.setSuccess(json.success);
+                }
+            },
+            handleError: (e) => {
+                console.log('onError', e);
+            }
+        });
+    }
+}
+
+customElements.define('account-forgotten', AccountForgotten);
